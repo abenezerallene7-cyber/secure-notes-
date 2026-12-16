@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Notes</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script></head>
+<body><div class="wrap">
+<header class="top"><span class="brand">Secure Notes</span>
+<button type="button" class="ghost" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+{% if session.user_id %}
+<form class="inline" method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="ghost" type="submit">Log out</button></form>
+{% else %}<span><a href="{{ url_for('login') }}">Log in</a> · <a href="{{ url_for('register') }}">Register</a></span>{% endif %}
+</header>
+{# C3: Jinja autoescape is ON for .html templates; never use |safe on user data #}
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</div></body></html>
