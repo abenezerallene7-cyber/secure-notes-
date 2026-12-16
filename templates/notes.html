@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>New note</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label><span class="row"><span>Your note</span><span class="counter" id="note-counter">0 / {{ note_max }}</span></span>
+<textarea id="note-body" name="body" maxlength="{{ note_max }}" required placeholder="Write something private…"></textarea></label>
+<button type="submit">Add note</button></form></div>
+<div class="meta"><strong>Your notes ({{ notes|length }})</strong>
+<input id="note-filter" type="search" placeholder="Search your notes"></div>
+{% for n in notes %}<div class="note"><div class="body">{{ n.body }}</div><div class="actions"><small>{{ n.created_at }} UTC</small>
+<span><a class="btn-link" href="{{ url_for('edit_note', note_id=n.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('delete_note', note_id=n.id) }}" data-confirm="Delete this note?">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="ghost danger" type="submit">Delete</button></form></span></div></div>
+{% else %}<p class="empty">No notes yet.</p>{% endfor %}{% endblock %}

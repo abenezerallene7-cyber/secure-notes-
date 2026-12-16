@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Log in</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username<input name="username" maxlength="30" required autocomplete="username"></label>
+<label>Password<span class="pw"><input name="password" type="password" maxlength="128" required autocomplete="current-password"><button type="button" class="toggle">Show</button></span></label>
+<button type="submit">Log in</button></form></div>{% endblock %}

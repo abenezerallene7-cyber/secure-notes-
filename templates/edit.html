@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Edit note</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label><span class="row"><span>Your note</span><span class="counter" id="note-counter">0 / {{ note_max }}</span></span>
+<textarea id="note-body" name="body" maxlength="{{ note_max }}" required>{{ note.body }}</textarea></label>
+<button type="submit">Save changes</button> <a href="{{ url_for('notes') }}">Cancel</a></form></div>{% endblock %}
