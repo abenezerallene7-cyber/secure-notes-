@@ -1,0 +1,9 @@
+services:
+  notes:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["notes_data:/data"]
+    restart: unless-stopped
+volumes:
+  notes_data:
